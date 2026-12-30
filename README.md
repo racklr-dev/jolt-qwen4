@@ -3,12 +3,12 @@
 **Goal:** accrete a 100K-pair QA corpus by autonomously exploring the jolt
 ecosystem — its source, documentation, and common patterns — synthesizing
 one-line call/answer pairs, verifying each live over jolt, and finetuning
-Qwen4-35B-A3B on the result. The Python era is gone: generation, verification,
+Qwen4-35B-A3B on the result. Generation, verification,
 and the finetune loop are all jolt.
 
 ## The corpus
 
-- Root: `/home/jm/projects/jolt-corpus/jolt/`
+- Root: `~/projects/jolt-corpus/jolt/`
 - Pairs: `qa-pairs.jsonl`, one `{"ns","fn","usage","value"}` per line.
 - Idempotency: `.qa-state/<ns>/<fn>/<round>.status` — a round is marked `done`
   so restarts never duplicate.
