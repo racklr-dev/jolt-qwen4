@@ -92,3 +92,23 @@ Tally: **ft wins 3–2**; average scores base 5.2 vs ft 5.0. Judge is the base q
 3. **Preference pairs (DPO) on the drift cases.** The two losses (#2 Unity, #4 mana) are exactly the pairs a preference pass should fix.
 4. **Independent judge.** Score with a model that isn't the base, or a rubric ensemble, to remove the shared-bias caveat.
 5. **Promotion gate.** Wire `eval.clj` (headless Godot parse/validate) so a run only ships when it beats base on the eval set.
+
+## Pivot: jolt-qwen4 (train on the jolt QA corpus)
+
+This fork pivots from Godot GDScript to **jolt API QA**: the finetune target is
+`/home/jm/projects/jolt-corpus/jolt/qa-pairs.jsonl` (53,606 `{ns fn usage value}`
+pairs). `finetune/convert_jolt_qa.clj` converts it to the finetune schema
+(`{instruction input output}`, instruction = the call expression, output = its
+result), keeping only non-empty answers -> `data/jolt-qa.jsonl` (15,677 rows).
+
+Ready-to-train command:
+
+```
+jolt run -m godot.qwen4.finetune.finetune data/jolt-qa.jsonl <steps> [lr] [out-dir]
+```
+
+Convert step (already run, output committed):
+
+```
+jolt run -m godot.qwen4.finetune.convert-jolt-qa <qa-pairs.jsonl> data/jolt-qa.jsonl
+```
