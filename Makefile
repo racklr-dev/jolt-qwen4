@@ -34,7 +34,10 @@ SOURCES := $(HOME)/projects/jolt/awesome-jolt \
            $(HOME)/projects/jolt/jolt-lang \
            $(CORPUS)
 
-.PHONY: all check shards types merge clean dirs
+HALO   := $(HOME)/projects/halo
+DOCS   := $(CURDIR)/docs
+
+.PHONY: all check shards types merge synth re-context deploy-finetune clean dirs
 
 all: check shards types merge
 
@@ -81,3 +84,18 @@ merge:
 clean:
 	@rm -rf $(OUT)
 	@echo 'removed $(OUT)'
+
+# re-context: print the vertical's docs so a fresh session re-orients on the
+# corpus schema, the enumeration plan, and the finetune path.
+re-context:
+	@for f in $(DOCS)/CORPUS.md $(DOCS)/DATA-ENUMERATION-PLAN.md $(DOCS)/FINETUNE.md; do \
+	  echo "===== $$f ====="; cat $$f; echo; done
+
+# synth: run the QA generators (defn shards + type inference) across sources.
+synth: shards types
+
+# deploy-finetune: drive the halo ansible godot_qwen4 role -- clone godot-qwen4
+# on halo, run the jolt-native finetune probe, template real-config.edn, and
+# install/enable the systemd real-fin etune. Mirrors the ansible runbook.
+deploy-finetune:
+	@cd $(HALO) && ansible-playbook site.yml --tags godot_qwen4
