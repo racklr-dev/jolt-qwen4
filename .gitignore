@@ -1,2 +1,5 @@
 runs/
+target/
+.jolt/
+.qa-state2/
 data/*.jsonl
