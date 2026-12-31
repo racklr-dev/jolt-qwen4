@@ -1,4 +1,4 @@
-(ns godot.qwen4.real
+(ns jolt.train.real
   "Unified finetune entrypoint — runs the backend named in an EDN config through the single
   backend registry (godot.qwen4.backends.backend). Swap paths by changing :backend in the
   config:
@@ -10,13 +10,13 @@
     {:backend :real   :model-dir \"/path/Qwen4-35B-A3B\" :tensor-filter \"layers.0...\"
                       :steps 100 :lr 1e-4 :out-dir \"runs/real\"}
         gradient steps on the ACTUAL safetensors weights via jolt.gpu.backprop. Heavy;
-        header-only shard reads. (godot.qwen4.backends.real)
+        header-only shard reads. (jolt.train.backends.real)
 
   This ns defaults to :real when the config omits :backend (so an existing real-config.edn
   keeps working); set :backend explicitly to swap. The real-weight loading, GPU gradient
-  loop, and bf16 export live in godot.qwen4.backends.real — this is only the CLI.
+  loop, and bf16 export live in jolt.train.backends.real — this is only the CLI.
 
-  Usage: jolt run -m godot.qwen4.real <config.edn>"
+  Usage: jolt run -m jolt.train.real <config.edn>"
   (:require [clojure.edn :as edn]
             [godot.qwen4.backends.backend :as backend]))
 

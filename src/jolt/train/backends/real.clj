@@ -1,8 +1,8 @@
-(ns godot.qwen4.backends.real
+(ns jolt.train.backends.real
   "The :real finetune adapter — gradient steps on the ACTUAL Qwen4-35B-A3B safetensors
   weights via jolt.gpu.backprop (sq-loss-grad! + sgd-step!) on gpu float buffers.
 
-  This is the heavy path: it loads real weight tensors (header-only via godot.qwen4.st, so
+  This is the heavy path: it loads real weight tensors (header-only via jolt.train.st, so
   it never slurps the 106GB blob), picks the filtered tensor, and runs resumable SGD steps
   on it. Checkpoints to :out-dir/ckpt.edn every :ckpt-every steps and writes the updated
   weights back as a bf16 blob (shippable).
@@ -22,7 +22,7 @@
     :out-dir        checkpoint + output dir (default runs/real)
     :ckpt-every     checkpoint cadence in steps (default 50)"
   (:require [clojure.java.io :as io]
-            [godot.qwen4.st :as st]))
+            [jolt.train.st :as st]))
 
 ;; --- guarded optional dep: loads on a GPU-less box too (cf. godot.qwen4.gpu) ---
 (def ^:private backprop-ok

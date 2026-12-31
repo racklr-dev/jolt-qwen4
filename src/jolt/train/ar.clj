@@ -1,4 +1,4 @@
-(ns godot.qwen4.ar
+(ns jolt.train.ar
   "Auto-regressive token sampler over the REAL Qwen4-35B-A3B weights.
 
   Greedy (argmax) decoding: embed each token with the real embed_tokens matrix, run a
@@ -12,18 +12,20 @@
   minimal byte-level tokenizer (id = byte value for single-byte tokens) so output is
   readable; swap in the real tiktoken later without touching the loop.
 
-  Usage: jolt run -m godot.qwen4.ar <prompt> [n-tokens]"
-  (:require [godot.qwen4.st :as st]
+  Usage: jolt run -m jolt.train.ar <prompt> [n-tokens]"
+  (:require [jolt.train.st :as st]
             [godot.qwen4.gpu :as gpu]
             [clojure.java.io :as io]
             [clojure.string :as str]))
 
-(def shard32 "/home/stryx/models/Qwen4-35B-A3B/model-00032-of-00033.safetensors")
+(defn- shard32 []
+  (or (System/getenv "JOLT_QA_SHARD32")
+      (throw (ex-info "set JOLT_QA_SHARD32 to the shard holding embed_tokens + lm_head" {}))))
 
-(defn- cache-path [name] (str shard32 "." name ".f64"))
+(defn- cache-path [name] (str (shard32) "." name ".f64"))
 
 (defn- load2 [name]
-  (let [f (io/file shard32) h (st/header f) k (keyword name)
+  (let [f (io/file (shard32)) h (st/header f) k (keyword name)
         cp (cache-path name)
         cf (io/file cp)]
     (if (.exists cf)
@@ -41,7 +43,7 @@
 (defn- vocab-hidden [m] (first (:shape m)))
 
 (defn byte-tokenize [s] (mapv int (seq s)))
-(defn byte-detok [ids] (str (chars (map byte ids))))
+(defn byte-detok [ids] (apply str (map char ids)))
 
 (defn- argmax [^{:keys [:doubles]} xs]
   (let [m (apply max xs)] (first (keep-indexed (fn [i x] (when (= x m) i)) xs))))

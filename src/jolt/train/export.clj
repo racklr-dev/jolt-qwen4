@@ -1,4 +1,4 @@
-(ns godot.qwen4.export
+(ns jolt.train.export
   "Export the finetuned adapter for Godot 4.
 
   Path: merge LoRA adapter into the base -> GGUF (llama.cpp quant) -> consume via either

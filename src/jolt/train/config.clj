@@ -1,4 +1,4 @@
-(ns godot.qwen4.config
+(ns jolt.train.config
   "LoRA/QLoRA recipe loading. Recipes live in `configs/*.yaml`. The domain-specific, load-bearing part is the **Tier-2
   Qwen4 target_modules** — the Gated-DeltaNet (GDN) linear-attention trunk
   (in_proj_qkv/z/a/b + out_proj) plus attention plus the shared MoE expert. A generic

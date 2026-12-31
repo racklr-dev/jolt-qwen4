@@ -1,4 +1,4 @@
-(ns godot.qwen4.gpu
+(ns jolt.train.gpu
   "GPU access for godot-qwen4. jolt.gpu is the API; jolt-rocm shims it on AMD.
   Forward-only here; the gradient step lives in godot.qwen4.real via jolt.gpu.backprop.
   Handle: {:backend :rocm|:jolt.gpu :shape [m n] ...} with :upload! :download :matmul!."

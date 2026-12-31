@@ -1,5 +1,12 @@
 # jolt-qwen4 — finetune Qwen4 on synthesized jolt API QA pairs
 
+> Method reference: McKenna et al., *Synthetic Function Demonstrations Improve
+> Generation in Low-Resource Programming Languages* (LREC 2026),
+> <https://aclanthology.org/2026.lrec-1.242.pdf>. Like that paper we collate
+> library documentation, synthesize demonstrations per function, and finetune a
+> student; we add a second vertical (type/param answers from `JOLT_WP_EXPLAIN`)
+> and vary the grounding input per function so one function yields many pairs.
+
 **Goal:** accrete a 100K-pair QA corpus by autonomously exploring the jolt
 ecosystem — its source, documentation, and common patterns — synthesizing
 one-line call/answer pairs, verifying each live over jolt, and finetuning
