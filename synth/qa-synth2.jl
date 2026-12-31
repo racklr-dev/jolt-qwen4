@@ -50,20 +50,20 @@
 (defn modules [root]
   (->> (file-seq (java.io.File. root))
        (filter #(.isFile %)) (filter #(str/ends-with? (.getName %) ".clj"))
-       (filter #(not (re-find #"(^|/)src/" (.getPath %))))))
+       ))
 (defn done? [st k] (.exists (java.io.File. st (str k ".status"))))
 (defn mark! [st k] (let [f (java.io.File. st (str k ".status"))] (.mkdirs (.getParentFile f)) (spit f "done")))
 
 ;; named, 1MB-capped writer: rolls to .2/.3 when a file exceeds cap.
-(defn out-file [outdir source cat sub n]
-  (let [base (str outdir "/qa_" source "_" cat "_" sub "_pairs")]
+(defn out-file [outdir source cat sub shard n]
+  (let [base (str outdir "/qa_" source "_" cat "_" sub "_s" shard "_pairs")]
     (loop [i n]
       (let [f (str base (when (> i 1) (str "." i)) ".jsonl")]
         (if (and (.exists (java.io.File. f)) (> (.length (java.io.File. f)) cap-bytes))
           (recur (inc i)) f)))))
 
-(let [[src outdir port rounds] *command-line-args*
-      port (or port "7889") rounds (or rounds "3")
+(let [[src outdir shard total port rounds] *command-line-args*
+      shard (or shard "0") total (or total "1") port (or port "7889") rounds (or rounds "3")
       root (resolve-src src)
       source (last (str/split root #"/"))
       st (str root "/.qa-state2")
@@ -73,7 +73,7 @@
   (doseq [m (modules root)
           :let [ns (ns-of m)]
           :when ns
-          :when (= 0 (mod (Math/abs (hash (.getPath m))) 2))]
+          :when (= (parse-long shard) (mod (Math/abs (hash (.getPath m))) (parse-long total)))]
     (let [parts (str/split ns #"\.")
           cat (first parts) sub (second parts)]
       (doseq [e (extract m)
@@ -99,7 +99,7 @@
                     (let [line (str (json/generate-string {:ns ns :fn (:name e) :usage u :value (:out res)}) "\n")
                           key (str cat "/" sub)
                           n (get @counters key 1)
-                          f (out-file outdir source cat sub n)]
+                          f (out-file outdir source cat sub shard n)]
                       (spit f line :append true)
                       (when (> (.length (java.io.File. f)) cap-bytes)
                         (swap! counters assoc key (inc n)))
