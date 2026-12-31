@@ -28,11 +28,11 @@ ROUNDS  ?= 3
 # qa-synth2's shard filter modulates by 2 (worker count), so exactly two shards.
 SHARDS  := 2
 
-# The three surfaces: the awesome-jolt repos, the jolt-lang core, and the
-# jolt-lang documentation checkout. Add more paths here to widen the corpus.
-SOURCES := $(HOME)/projects/jolt/awesome-jolt \
-           $(HOME)/projects/jolt/jolt-lang \
-           $(CORPUS)
+# The corpus tree is the single source: jolt core plus the awesome-jolt
+# libraries merged in under $(CORPUS)/libs. qa-synth2 skips test/ modules.
+# Add more paths here (or library git URLs, which qa-synth2 clones on demand)
+# to widen the corpus.
+SOURCES := $(CORPUS)
 
 HALO   := $(HOME)/projects/halo
 DOCS   := $(CURDIR)/docs

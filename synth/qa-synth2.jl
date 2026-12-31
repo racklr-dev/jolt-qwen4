@@ -50,7 +50,7 @@
 (defn modules [root]
   (->> (file-seq (java.io.File. root))
        (filter #(.isFile %)) (filter #(str/ends-with? (.getName %) ".clj"))
-       ))
+       (filter #(not (re-find #"(^|/)test/" (.getPath %))))))
 (defn done? [st k] (.exists (java.io.File. st (str k ".status"))))
 (defn mark! [st k] (let [f (java.io.File. st (str k ".status"))] (.mkdirs (.getParentFile f)) (spit f "done")))
 
