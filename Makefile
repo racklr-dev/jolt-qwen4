@@ -14,7 +14,7 @@
 #
 # The corpus location is configurable: override CORPUS on the command line or
 # in the environment, e.g.  make CORPUS=/some/dir merge.  Schema + generators
-# are documented in $(CORPUS)/CORPUS.md.
+# are documented in docs/CORPUS.md (next to this Makefile's repo).
 
 SHELL   := /bin/bash
 JOLT    := $(HOME)/.local/bin/jolt
