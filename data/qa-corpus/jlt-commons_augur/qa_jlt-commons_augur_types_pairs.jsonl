@@ -1,0 +1,464 @@
+{"ns":"augur.math","fn":"clamp","param":"lo","type":":double"}
+{"ns":"augur.math","fn":"clamp","param":"hi","type":":double"}
+{"ns":"augur.math","fn":"clamp","param":"x","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series-terms","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-p","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc-at-logit-fn","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-inc-at-logit-fn","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-inc-inv","param":"p","type":":double"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.special","fn":"beta-logit-noise","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-noise","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-breakpoints","param":"a","type":":num or nil"}
+{"ns":"augur.special","fn":"beta-logit-breakpoints","param":"b","type":":num or nil"}
+{"ns":"augur.special","fn":"beta-logit-central-range","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-central-range","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-cdf","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-cdf","param":"b","type":":double or nil"}
+{"ns":"augur.beta","fn":"prior","param":"a","type":":double"}
+{"ns":"augur.beta","fn":"prior","param":"b","type":":double"}
+{"ns":"augur.beta","fn":"decay","param":"steps","type":":num"}
+{"ns":"augur.beta","fn":"quantile","param":"q","type":":double"}
+{"ns":"augur.beta","fn":"check-shape","param":"which","type":":kw"}
+{"ns":"augur.beta","fn":"point-mass","param":"a","type":":double or nil"}
+{"ns":"augur.beta","fn":"point-mass","param":"b","type":":double or nil"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.changepoint","fn":"log-t","param":"x","type":":double"}
+{"ns":"augur.changepoint","fn":"log-t","param":"s2","type":":num"}
+{"ns":"augur.changepoint","fn":"log-t","param":"nu","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.hier","fn":"cholesky!","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"chol-solve","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"inverse-diagonal","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"solve","param":"a","type":"[[:any]]"}
+{"ns":"augur.hier","fn":"solve","param":"b","type":"[:any]"}
+{"ns":"augur.hier","fn":"log-det","param":"a","type":"[[:any]]"}
+{"ns":"augur.hier","fn":"mat-vec","param":"a","type":"[[:any]]"}
+{"ns":"augur.dynamic","fn":"by-layout","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"flat-covariance","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"discount-scales","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"discount-scales","param":"k0","type":":num"}
+{"ns":"augur.dynamic","fn":"moments*","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"moments*","param":"scale","type":":double"}
+{"ns":"augur.dynamic","fn":"moments","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"moments","param":"scale","type":":double"}
+{"ns":"augur.dynamic","fn":"ahead*","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"ahead*","param":"discount","type":":double"}
+{"ns":"augur.dynamic","fn":"ahead*","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"ahead","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"loglik","param":"type","type":":kw"}
+{"ns":"augur.dynamic","fn":"loglik","param":"eta","type":":num"}
+{"ns":"augur.dynamic","fn":"grad-curv","param":"w","type":":double"}
+{"ns":"augur.dynamic","fn":"update-row!","param":"w","type":":double"}
+{"ns":"augur.dynamic","fn":"update-row!","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"linear-log-density","param":"y","type":":double"}
+{"ns":"augur.dynamic","fn":"linear-log-density","param":"big-q","type":":num"}
+{"ns":"augur.dynamic","fn":"poisson-log-predictive","param":"y","type":":double"}
+{"ns":"augur.dynamic","fn":"mixture-log-score","param":"o","type":":double"}
+{"ns":"augur.dynamic","fn":"half-cauchy-scale","param":"s","type":":num"}
+{"ns":"augur.dynamic","fn":"half-cauchy-scale","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"pseudo-zero!","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"pseudo-zero!","param":"i","type":":num"}
+{"ns":"augur.dynamic","fn":"pseudo-zero!","param":"r","type":":double"}
+{"ns":"augur.dynamic","fn":"shrink-groups!","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"issued-score","param":"w","type":":double"}
+{"ns":"augur.dynamic","fn":"score-row!","param":"k","type":":num or nil"}
+{"ns":"augur.dynamic","fn":"score-row!","param":"w","type":":double"}
+{"ns":"augur.dynamic","fn":"score-row!","param":"o","type":":double"}
+{"ns":"augur.dynamic","fn":"chol-psd!","param":"p","type":":num"}
+{"ns":"augur.dynamic","fn":"spd-solve-logdet","param":"p","type":":num"}
+{"ns":"augur.dynamic","fn":"row-terms","param":"eta","type":":num"}
+{"ns":"augur.dynamic","fn":"by-origin","param":"rows","type":"[:any]"}
+{"ns":"augur.dynamic","fn":"joint-evidence","param":"rows","type":"[:any]"}
+{"ns":"augur.dynamic","fn":"evidence-weights","param":"n","type":":num"}
+{"ns":"augur.dynamic","fn":"cs-leader-scores","param":"ks","type":"[:any]"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.enkf","fn":"cholesky","param":"k","type":":num"}
+{"ns":"augur.enkf","fn":"solve-chol","param":"k","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.math","fn":"normal-quantile","param":"p","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series-terms","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-series","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-cf","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-p","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":double"}
+{"ns":"augur.special","fn":"chi2-sf","param":"x","type":":double"}
+{"ns":"augur.special","fn":"chi2-sf","param":"k","type":":num"}
+{"ns":"augur.special","fn":"phi-inv","param":"p","type":":num"}
+{"ns":"augur.special","fn":"beta-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc","param":"x","type":":num"}
+{"ns":"augur.special","fn":"t-cdf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.ftest","fn":"nw-lags","param":"n","type":":num"}
+{"ns":"augur.ftest","fn":"log-t","param":"mu","type":":double"}
+{"ns":"augur.ftest","fn":"log-t","param":"s","type":":double"}
+{"ns":"augur.ftest","fn":"log-t","param":"x","type":":num"}
+{"ns":"augur.ftest","fn":"xlogy","param":"x","type":":double"}
+{"ns":"augur.ftest","fn":"spa*","param":"cols","type":"[:any]"}
+{"ns":"augur.ftest","fn":"spa*","param":"n","type":":num"}
+{"ns":"augur.ftest","fn":"spa*","param":"lags","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.gamma","fn":"prior","param":"a","type":":num"}
+{"ns":"augur.gamma","fn":"decay","param":"steps","type":":num"}
+{"ns":"augur.gamma","fn":"quantile","param":"q","type":":double"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.hier","fn":"cholesky!","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"chol-solve","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"inverse-diagonal","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"solve","param":"a","type":"[[:any]]"}
+{"ns":"augur.hier","fn":"solve","param":"b","type":"[:any]"}
+{"ns":"augur.hier","fn":"log-det","param":"a","type":"[[:any]]"}
+{"ns":"augur.hier","fn":"mat-vec","param":"a","type":"[[:any]]"}
+{"ns":"augur.math","fn":"clamp","param":"lo","type":":double"}
+{"ns":"augur.math","fn":"clamp","param":"hi","type":":double"}
+{"ns":"augur.math","fn":"clamp","param":"x","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc-at-logit-fn","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-inc-at-logit-fn","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-inc-inv","param":"p","type":":double"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.special","fn":"beta-logit-noise","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-noise","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-breakpoints","param":"a","type":":num or nil"}
+{"ns":"augur.special","fn":"beta-logit-breakpoints","param":"b","type":":num or nil"}
+{"ns":"augur.special","fn":"beta-logit-central-range","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-central-range","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-cdf","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-cdf","param":"b","type":":double or nil"}
+{"ns":"augur.beta","fn":"prior","param":"a","type":":double"}
+{"ns":"augur.beta","fn":"prior","param":"b","type":":double"}
+{"ns":"augur.beta","fn":"decay","param":"steps","type":":num"}
+{"ns":"augur.beta","fn":"quantile","param":"q","type":":double"}
+{"ns":"augur.beta","fn":"check-shape","param":"which","type":":kw"}
+{"ns":"augur.beta","fn":"point-mass","param":"a","type":":double or nil"}
+{"ns":"augur.beta","fn":"point-mass","param":"b","type":":double or nil"}
+{"ns":"augur.gamma","fn":"prior","param":"a","type":":num"}
+{"ns":"augur.gamma","fn":"decay","param":"steps","type":":num"}
+{"ns":"augur.gamma","fn":"quantile","param":"q","type":":double"}
+{"ns":"augur.layer","fn":"prior-from","param":"strength","type":":double"}
+{"ns":"augur.layer","fn":"strength-at","param":"i","type":":num"}
+{"ns":"augur.calibrate","fn":"learn","param":"outcomes","type":"[:any]"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.logit","fn":"fit","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"prior","type":":num"}
+{"ns":"augur.logit","fn":"evidence-step","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"evidence-step","param":"prior","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.math","fn":"logit","param":"p","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"prior","type":":num"}
+{"ns":"augur.logit","fn":"evidence-step","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"evidence-step","param":"prior","type":":num"}
+{"ns":"augur.pool","fn":"em-step","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"em-step","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"mix-loglik","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"mix-loglik","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"row-weights","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"row-weights","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"clipped-logit","param":"p","type":":double"}
+{"ns":"augur.math","fn":"clamp","param":"lo","type":":double"}
+{"ns":"augur.math","fn":"clamp","param":"hi","type":":double"}
+{"ns":"augur.math","fn":"clamp","param":"x","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series-terms","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-p","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc-at-logit-fn","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-inc-at-logit-fn","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-inc-inv","param":"p","type":":double"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.special","fn":"beta-logit-noise","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-noise","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-breakpoints","param":"a","type":":num or nil"}
+{"ns":"augur.special","fn":"beta-logit-breakpoints","param":"b","type":":num or nil"}
+{"ns":"augur.special","fn":"beta-logit-central-range","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-central-range","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-cdf","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-cdf","param":"b","type":":double or nil"}
+{"ns":"augur.beta","fn":"prior","param":"a","type":":double"}
+{"ns":"augur.beta","fn":"prior","param":"b","type":":double"}
+{"ns":"augur.beta","fn":"decay","param":"steps","type":":num"}
+{"ns":"augur.beta","fn":"quantile","param":"q","type":":double"}
+{"ns":"augur.beta","fn":"check-shape","param":"which","type":":kw"}
+{"ns":"augur.beta","fn":"point-mass","param":"a","type":":double or nil"}
+{"ns":"augur.beta","fn":"point-mass","param":"b","type":":double or nil"}
+{"ns":"augur.math","fn":"logit","param":"p","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"prior","type":":num"}
+{"ns":"augur.logit","fn":"evidence-step","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"evidence-step","param":"prior","type":":num"}
+{"ns":"augur.pool","fn":"em-step","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"em-step","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"mix-loglik","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"mix-loglik","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"row-weights","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"row-weights","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"clipped-logit","param":"p","type":":double"}
+{"ns":"augur.score","fn":"need","param":"f","type":":kw"}
+{"ns":"augur.score","fn":"finite!","param":"f","type":":kw"}
+{"ns":"augur.score","fn":"nearest-shares","param":"k","type":":nil"}
+{"ns":"augur.score","fn":"two-way-weights","param":"rows","type":"[:any]"}
+{"ns":"augur.score","fn":"two-way-weights","param":"per-block","type":":num"}
+{"ns":"augur.score","fn":"two-way-weights","param":"unit-at","type":":num"}
+{"ns":"augur.score","fn":"group-mean-diff","param":"ng","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series-terms","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-p","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.changepoint","fn":"log-t","param":"x","type":":double"}
+{"ns":"augur.changepoint","fn":"log-t","param":"s2","type":":num"}
+{"ns":"augur.changepoint","fn":"log-t","param":"nu","type":":num"}
+{"ns":"augur.trees","fn":"cuts","param":"xs","type":"[:any]"}
+{"ns":"augur.trees","fn":"cuts","param":"j","type":":num"}
+{"ns":"augur.trees","fn":"best-split","param":"cuts","type":"[[:any]]"}
+{"ns":"augur.trees","fn":"grow","param":"cuts","type":"[[:any]]"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.hier","fn":"cholesky!","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"chol-solve","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"inverse-diagonal","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"solve","param":"a","type":"[[:any]]"}
+{"ns":"augur.hier","fn":"solve","param":"b","type":"[:any]"}
+{"ns":"augur.hier","fn":"log-det","param":"a","type":"[[:any]]"}
+{"ns":"augur.hier","fn":"mat-vec","param":"a","type":"[[:any]]"}
+{"ns":"augur.dynamic","fn":"by-layout","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"flat-covariance","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"discount-scales","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"discount-scales","param":"k0","type":":num"}
+{"ns":"augur.dynamic","fn":"moments*","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"moments*","param":"scale","type":":double"}
+{"ns":"augur.dynamic","fn":"moments","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"moments","param":"scale","type":":double"}
+{"ns":"augur.dynamic","fn":"ahead*","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"ahead*","param":"discount","type":":double"}
+{"ns":"augur.dynamic","fn":"ahead*","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"ahead","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"loglik","param":"type","type":":kw"}
+{"ns":"augur.dynamic","fn":"loglik","param":"eta","type":":num"}
+{"ns":"augur.dynamic","fn":"grad-curv","param":"w","type":":double"}
+{"ns":"augur.dynamic","fn":"update-row!","param":"w","type":":double"}
+{"ns":"augur.dynamic","fn":"update-row!","param":"offset","type":":double"}
+{"ns":"augur.dynamic","fn":"linear-log-density","param":"y","type":":double"}
+{"ns":"augur.dynamic","fn":"linear-log-density","param":"big-q","type":":num"}
+{"ns":"augur.dynamic","fn":"poisson-log-predictive","param":"y","type":":double"}
+{"ns":"augur.dynamic","fn":"mixture-log-score","param":"o","type":":double"}
+{"ns":"augur.dynamic","fn":"half-cauchy-scale","param":"s","type":":num"}
+{"ns":"augur.dynamic","fn":"half-cauchy-scale","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"pseudo-zero!","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"pseudo-zero!","param":"i","type":":num"}
+{"ns":"augur.dynamic","fn":"pseudo-zero!","param":"r","type":":double"}
+{"ns":"augur.dynamic","fn":"shrink-groups!","param":"k","type":":num"}
+{"ns":"augur.dynamic","fn":"issued-score","param":"w","type":":double"}
+{"ns":"augur.dynamic","fn":"score-row!","param":"k","type":":num or nil"}
+{"ns":"augur.dynamic","fn":"score-row!","param":"w","type":":double"}
+{"ns":"augur.dynamic","fn":"score-row!","param":"o","type":":double"}
+{"ns":"augur.dynamic","fn":"chol-psd!","param":"p","type":":num"}
+{"ns":"augur.dynamic","fn":"spd-solve-logdet","param":"p","type":":num"}
+{"ns":"augur.dynamic","fn":"row-terms","param":"eta","type":":num"}
+{"ns":"augur.dynamic","fn":"by-origin","param":"rows","type":"[:any]"}
+{"ns":"augur.dynamic","fn":"joint-evidence","param":"rows","type":"[:any]"}
+{"ns":"augur.dynamic","fn":"evidence-weights","param":"n","type":":num"}
+{"ns":"augur.dynamic","fn":"cs-leader-scores","param":"ks","type":"[:any]"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.enkf","fn":"cholesky","param":"k","type":":num"}
+{"ns":"augur.enkf","fn":"solve-chol","param":"k","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.math","fn":"normal-quantile","param":"p","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series-terms","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-series","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-cf","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-p","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":double"}
+{"ns":"augur.special","fn":"chi2-sf","param":"x","type":":double"}
+{"ns":"augur.special","fn":"chi2-sf","param":"k","type":":num"}
+{"ns":"augur.special","fn":"phi-inv","param":"p","type":":num"}
+{"ns":"augur.special","fn":"beta-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc","param":"x","type":":num"}
+{"ns":"augur.special","fn":"t-cdf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.ftest","fn":"nw-lags","param":"n","type":":num"}
+{"ns":"augur.ftest","fn":"log-t","param":"mu","type":":double"}
+{"ns":"augur.ftest","fn":"log-t","param":"s","type":":double"}
+{"ns":"augur.ftest","fn":"log-t","param":"x","type":":num"}
+{"ns":"augur.ftest","fn":"xlogy","param":"x","type":":double"}
+{"ns":"augur.ftest","fn":"spa*","param":"cols","type":"[:any]"}
+{"ns":"augur.ftest","fn":"spa*","param":"n","type":":num"}
+{"ns":"augur.ftest","fn":"spa*","param":"lags","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.gamma","fn":"prior","param":"a","type":":num"}
+{"ns":"augur.gamma","fn":"decay","param":"steps","type":":num"}
+{"ns":"augur.gamma","fn":"quantile","param":"q","type":":double"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.hier","fn":"cholesky!","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"chol-solve","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"inverse-diagonal","param":"n","type":":num"}
+{"ns":"augur.hier","fn":"solve","param":"a","type":"[[:any]]"}
+{"ns":"augur.hier","fn":"solve","param":"b","type":"[:any]"}
+{"ns":"augur.hier","fn":"log-det","param":"a","type":"[[:any]]"}
+{"ns":"augur.hier","fn":"mat-vec","param":"a","type":"[[:any]]"}
+{"ns":"augur.math","fn":"clamp","param":"lo","type":":double"}
+{"ns":"augur.math","fn":"clamp","param":"hi","type":":double"}
+{"ns":"augur.math","fn":"clamp","param":"x","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc-at-logit-fn","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-inc-at-logit-fn","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-inc-inv","param":"p","type":":double"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.special","fn":"beta-logit-noise","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-noise","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-breakpoints","param":"a","type":":num or nil"}
+{"ns":"augur.special","fn":"beta-logit-breakpoints","param":"b","type":":num or nil"}
+{"ns":"augur.special","fn":"beta-logit-central-range","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-central-range","param":"b","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-cdf","param":"a","type":":double or nil"}
+{"ns":"augur.special","fn":"beta-logit-cdf","param":"b","type":":double or nil"}
+{"ns":"augur.beta","fn":"prior","param":"a","type":":double"}
+{"ns":"augur.beta","fn":"prior","param":"b","type":":double"}
+{"ns":"augur.beta","fn":"decay","param":"steps","type":":num"}
+{"ns":"augur.beta","fn":"quantile","param":"q","type":":double"}
+{"ns":"augur.beta","fn":"check-shape","param":"which","type":":kw"}
+{"ns":"augur.beta","fn":"point-mass","param":"a","type":":double or nil"}
+{"ns":"augur.beta","fn":"point-mass","param":"b","type":":double or nil"}
+{"ns":"augur.gamma","fn":"prior","param":"a","type":":num"}
+{"ns":"augur.gamma","fn":"decay","param":"steps","type":":num"}
+{"ns":"augur.gamma","fn":"quantile","param":"q","type":":double"}
+{"ns":"augur.layer","fn":"prior-from","param":"strength","type":":double"}
+{"ns":"augur.layer","fn":"strength-at","param":"i","type":":num"}
+{"ns":"augur.calibrate","fn":"learn","param":"outcomes","type":"[:any]"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.logit","fn":"fit","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"prior","type":":num"}
+{"ns":"augur.logit","fn":"evidence-step","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"evidence-step","param":"prior","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.math","fn":"logit","param":"p","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"prior","type":":num"}
+{"ns":"augur.logit","fn":"evidence-step","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"evidence-step","param":"prior","type":":num"}
+{"ns":"augur.pool","fn":"em-step","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"em-step","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"mix-loglik","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"mix-loglik","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"row-weights","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"row-weights","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"clipped-logit","param":"p","type":":double"}
+{"ns":"augur.math","fn":"logit","param":"p","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"posterior-variances","param":"prior","type":":num"}
+{"ns":"augur.logit","fn":"evidence-step","param":"rows","type":"[:any]"}
+{"ns":"augur.logit","fn":"evidence-step","param":"prior","type":":num"}
+{"ns":"augur.pool","fn":"em-step","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"em-step","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"mix-loglik","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"mix-loglik","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"row-weights","param":"m","type":":num"}
+{"ns":"augur.pool","fn":"row-weights","param":"n","type":":num"}
+{"ns":"augur.pool","fn":"clipped-logit","param":"p","type":":double"}
+{"ns":"augur.score","fn":"need","param":"f","type":":kw"}
+{"ns":"augur.score","fn":"finite!","param":"f","type":":kw"}
+{"ns":"augur.score","fn":"nearest-shares","param":"k","type":":nil"}
+{"ns":"augur.score","fn":"two-way-weights","param":"rows","type":"[:any]"}
+{"ns":"augur.score","fn":"two-way-weights","param":"per-block","type":":num"}
+{"ns":"augur.score","fn":"two-way-weights","param":"unit-at","type":":num"}
+{"ns":"augur.score","fn":"group-mean-diff","param":"ng","type":":num"}
+{"ns":"augur.math","fn":"splitmix","param":"x","type":":num"}
+{"ns":"augur.special","fn":"unconverged","param":"what","type":":str"}
+{"ns":"augur.special","fn":"unconverged","param":"terms","type":":num"}
+{"ns":"augur.special","fn":"gamma-series-terms","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-series","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gamma-p","param":"a","type":":double"}
+{"ns":"augur.special","fn":"gamma-p","param":"x","type":":double"}
+{"ns":"augur.special","fn":"gamma-q","param":"a","type":":num"}
+{"ns":"augur.special","fn":"gamma-q","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-cf","param":"x","type":":num"}
+{"ns":"augur.special","fn":"beta-inc","param":"x","type":":num"}
+{"ns":"augur.special","fn":"gauss-legendre","param":"n","type":":num"}
+{"ns":"augur.trees","fn":"cuts","param":"xs","type":"[:any]"}
+{"ns":"augur.trees","fn":"cuts","param":"j","type":":num"}
+{"ns":"augur.trees","fn":"best-split","param":"cuts","type":"[[:any]]"}
+{"ns":"augur.trees","fn":"grow","param":"cuts","type":"[[:any]]"}

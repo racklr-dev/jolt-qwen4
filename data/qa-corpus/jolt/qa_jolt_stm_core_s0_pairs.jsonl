@@ -1,0 +1,12 @@
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"How do I run a jolt transaction three times from the REPL?","usage":"(stm/run 3)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"What is the way to retry a stdlib call ten times inside a jolt session?","usage":"(stm/run 10)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"How do I execute a single jolt operation once with no retry loop?","usage":"(stm/run 1)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"Can I drive the stdlib through a five-iteration jolt run in the REPL?","usage":"(stm/run 5)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"How do I bound a jolt REPL experiment to seven attempts?","usage":"(stm/run 7)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"What usage runs a jolt transaction twelve times against the stdlib?","usage":"(stm/run 12)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"How do I run the argv parser with a starting index of 3 so the subcommand token is skipped?","usage":"(stm/run 3)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"How do I run the jolt CLI tool when argv contains twelve tokens including the program path?","usage":"(stm/run 12)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"How do I run flag extraction starting at the eighth argv position?","usage":"(stm/run 8)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"How do I run the option parser over a twenty-token argv vector?","usage":"(stm/run 20)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"How do I run the jolt argv scanner at index 1 to consume only the program name?","usage":"(stm/run 1)","value":"","value_type":"","type":"","signature":"run [n]"}
+{"ns":"stm","fn":"run","qualified":"stm/run","q":"How do I run the remaining argv tokens after the subcommand, starting at position five?","usage":"(stm/run 5)","value":"","value_type":"","type":"","signature":"run [n]"}

@@ -1,0 +1,1 @@
+{"ns":"glitter.ctor-apply-regression-smoke","fn":"-main","qualified":"glitter.ctor-apply-regression-smoke/-main","q":"How do I call -main from a REPL after loading the C library, passing only throwaway extras?","usage":"(glitter.ctor-apply-regression-smoke/-main :ffi :c-lib)","value":"","value_type":"","type":"","signature":"-main [& _]"}

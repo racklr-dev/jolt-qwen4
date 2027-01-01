@@ -1,0 +1,2 @@
+{"ns":"metrics.html","fn":"render","qualified":"metrics.html/render","q":"How do I render the full HTML report for an analysis result I already have bound in the REPL?","usage":"(metrics.html/render result)","value":"","value_type":"","type":"","signature":"render"}
+{"ns":"metrics.html","fn":"render","qualified":"metrics.html/render","q":"How do I turn a stdlib analysis into one self-contained HTML file with nothing fetched?","usage":"(metrics.html/render (analysis.perf/run bench-suite))","value":"","value_type":"","type":"","signature":"render"}
