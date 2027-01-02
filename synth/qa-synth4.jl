@@ -11,7 +11,7 @@
 (def auth (json/parse-string (slurp (str home "/.nodecode/auth.json")) true))
 (def gkey (get-in auth [:api_keys :halo :key]))
 (def cfgtxt (slurp (str home "/.nodecode/config.jsonc")))
-(def gurl (or (System/getenv "HALO_BASE_URL")
+(def gurl (or (when-let [e (System/getenv "HALO_BASE_URL")] (str e "/chat/completions"))
               (str (or (when-let [i (str/index-of cfgtxt "\"base_url\"")] (subs cfgtxt (+ i 12) (str/index-of cfgtxt "\"" (+ i 12)))) "http://localhost:8080") "/chat/completions")))
 (def cap-bytes 1048576)
 (def max-per-fn 6)
@@ -149,7 +149,8 @@
                                 (when (:doc e) (str "Doc: " (:doc e) ". ")))
                     body (json/generate-string {:model "halo/qwen4" :max_tokens 900
                                                 :messages [{:role "user" :content prompt}]})
-                    content (or (llm-content (curl-post-retry gurl gkey body)) "")
+                    raw (curl-post-retry gurl gkey body)
+                    content (or (llm-content raw) "")
                     demos (->> (str/split-lines content)
                                (map str/trim) (remove str/blank?)
                                (remove #(str/starts-with? % "```"))
@@ -163,15 +164,16 @@
                                    (not (double-fn? u qualified))
                                    (not (trivial-converter? (:name e) u))
                                    (< (get @perfn def-key 0) max-per-fn))
-                          (let [v (timeout-call (fn [] (nrepl (str "(require (quote " ns ")) " u) port) 25000))
-                                t (timeout-call (fn [] (nrepl (str "(require (quote " ns ")) (type " u)) port) 25000)
+                          (let [vf (fn [] (nrepl (str "(require (quote " ns ")) " u) port))
+                                tf (fn [] (nrepl (str "(require (quote " ns ")) (type " u) port))
+                                v (timeout-call vf 25000)
+                                t (timeout-call tf 25000)
                                 vtype (if (and (map? t) (= 0 (:code t)) (not (str/includes? (str (:out t)) "ERR:"))
                                                (not (str/blank? (:val t))))
                                         (:val t) "")
                                 dedup-k [ns (:name e) u]]
                             (when (and (map? v) (= 0 (:code v))
                                        (not (str/includes? (str (:out v)) "ERR:"))
-                                       (not (str/blank? (:val v)))
                                        (not (contains? @seen dedup-k)))
                               (let [rec (json/generate-string
                                          {:ns ns :fn (:name e) :qualified qualified

@@ -9,7 +9,7 @@ over the jolt nREPL (`~/.nodecode/jolt-nrepl.py`, :7889), all idempotent via
 
 | # | Source | Surface unit | QA shape | Verify | Why this surface |
 |---|--------|--------------|----------|--------|------------------|
-| 1 | `jolt-lang.net/docs/*` + `awesome-jolt/docs/guide` | doc section / heading | question -> prose answer; runnable snippet -> verified call/answer | snippet runs | The question-based surface godot data had and qa-synth lacks; docs are the canonical "how/why". |
+| 1 | `jolt-lang.net/docs/*` + `awesome-jolt/docs/guide` | doc section / heading | question -> prose answer; runnable snippet -> verified call/answer | snippet runs | The question-based surface qa-synth lacks; docs are the canonical "how/why". |
 | 2 | `awesome-jolt` library list | library | "how do I build X in jolt" -> best-practice snippet | runs clean | Expands past defn-drills into apps + web-dev patterns. |
 | 3 | `~/.local/bin/clj-kondo`, `clj-paren-repair` | tool + subcommand | how-to question -> config/command answer | runs | High-value tooling the operator named; verifiable. |
 | 4 | every `.clj` under ecosystem roots | `(defn …)` | 8 one-line calls | runs | Keeps API coverage, but capped so it stops dominating. |

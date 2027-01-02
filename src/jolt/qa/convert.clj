@@ -51,6 +51,8 @@
         ns  (str (:ns r))
         fn  (str (:fn r))]
     (cond
+      (and (string? (:q r)) (string? (:a r)) (seq (:a r)))
+      [:ok {:instruction (str (:q r)) :input "" :output (str (:a r))}]
       (not (string? u))    [:reject :no-usage]
       (not (balanced? u))  [:reject :unbalanced]
       (not (seq ans))      [:reject :empty-answer]
@@ -60,7 +62,7 @@
                                  :input ""
                                  :output (str ans)}])))
 
-(defn- dedup-key [r] [(:ns r) (:fn r) (:usage r)])
+(defn- dedup-key [r] [(:ns r) (:fn r) (:usage r) (:q r)])
 
 (defn convert
   "Pure: rows -> {:records [...] :rejected {reason n} :stats {...}}."

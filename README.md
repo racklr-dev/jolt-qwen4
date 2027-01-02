@@ -7,11 +7,20 @@
 > student; we add a second vertical (type/param answers from `JOLT_WP_EXPLAIN`)
 > and vary the grounding input per function so one function yields many pairs.
 
-**Goal:** accrete a 100K-pair QA corpus by autonomously exploring the jolt
+**Goal:** accrete a **500K-pair** QA corpus (the Makefile's `TARGET`; the old 100K figure is superseded) by autonomously exploring the jolt
 ecosystem — its source, documentation, and common patterns — synthesizing
 one-line call/answer pairs, verifying each live over jolt, and finetuning
 Qwen4-35B-A3B on the result. Generation, verification,
 and the finetune loop are all jolt.
+
+## Verticals
+
+Two QA-shape verticals, fed by four source surfaces, all flowing through the synth → convert → train → eval → export orchestrator (`src/jolt/qa/core.clj`):
+
+- **Usage Q&A** — `{ns,fn,usage,value}`: one-line calls to a defn, verified live over the nREPL. Generators `synth/qa-synth2.jl` → `qa-synth3.jl` → `qa-synth4.jl` (current).
+- **Type-inference** — `{ns,fn,param,type}`: arg → inferred-type answers from `JOLT_WP_EXPLAIN`. Generator `synth/qa-types.jl` (the "second vertical").
+
+Source surfaces (see `docs/DATA-ENUMERATION-PLAN.md`): (1) docs (`jolt-lang.net/docs`, `awesome-jolt/guide`), (2) the `awesome-jolt` library list, (3) tooling (`clj-kondo`, `clj-paren-repair`), (4) every `.clj` defn (capped so it stops dominating).
 
 ## The corpus
 
@@ -20,7 +29,7 @@ and the finetune loop are all jolt.
 - Idempotency: `.qa-state/<ns>/<fn>/<round>.status` — a round is marked `done`
   so restarts never duplicate.
 - Shard logs: `qa-shard{0,1,2}.log`.
-- Current: **53,606 pairs** (target 100K), 10,115 rounds marked done.
+- Current: **53,606 pairs** (goal 500K), 10,115 rounds marked done.
 
 ## The generator — `one-shot-bench/qa-synth.jl`
 
@@ -52,13 +61,13 @@ result), keeping non-empty answers → `data/jolt-qa.jsonl`.
 
 ```
 # convert (already run; output committed)
-jolt run -m godot.qwen4.finetune.convert-jolt-qa <qa-pairs.jsonl> data/jolt-qa.jsonl
+jolt run -m jolt.qa.convert <qa-pairs.jsonl> data/jolt-qa.jsonl
 # train
-jolt run -m godot.qwen4.finetune.finetune data/jolt-qa.jsonl <steps> [lr] [out-dir]
+jolt run -m jolt.train.finetune data/jolt-qa.jsonl <steps> [lr] [out-dir]
 ```
 
 ## Lineage
 
-Fork of `racklr-dev/godot-qwen4` (Godot GDScript finetune); pivoted to the jolt
-API QA corpus. The godot side's measured base-vs-ft bench and roadmap remain in
+Forked from a GDScript finetune repo; pivoted to the jolt
+API QA corpus. The origin repo measured base-vs-ft bench and roadmap remain in
 that repo's README.

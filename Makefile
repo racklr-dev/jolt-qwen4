@@ -21,10 +21,12 @@ FINETUNE ?= $(CURDIR)/data/jolt-qa.jsonl
 PORT    ?= 7889
 ROUNDS  ?= 3
 SHARDS  ?= 2
-SOURCES ?= $(CORPUS)
+# Corpus goal: 500K verified QA pairs (100K was the old target; superseded).
+TARGET  ?= 500000
+SOURCES ?= $(CORPUS) $(wildcard $(CORPUS)/../libs/jlt-commons_*) $(wildcard $(CORPUS)/../libs/glimmer*)
 DOCS    := $(CURDIR)/docs
 
-.PHONY: all re-context check dirs shards types merge convert clean fix synth
+.PHONY: all re-context check dirs shards types docs libs tooling merge convert clean fix synth
 
 # re-context: print the vertical's docs so a fresh session re-orients on the
 # corpus schema, the enumeration plan, and the finetune path.
@@ -35,7 +37,7 @@ re-context:
 all: check shards types merge convert
 
 # synth: generate the QA corpus — defn pairs + type pairs, then merge.
-synth: check shards types merge
+synth: check shards types docs libs tooling merge
 
 dirs:
 	@mkdir -p $(OUT) $(dir $(FINETUNE))
@@ -65,6 +67,31 @@ types: dirs
 	    $(JOLT) run $(SYNTH)/qa-types.jl $$s $$ns $(OUT)/$$bn \
 	      || echo "  types of $$bn/$$ns failed"; \
 	  done; \
+	done
+
+# docs vertical: question -> prose answer per markdown section.
+docs: dirs
+	@for s in $(SOURCES); do \
+	  bn=$${s##*/}; \
+	  echo "docs: $$bn"; \
+	  $(JOLT) run $(SYNTH)/qa-docs.jl $$s $(OUT)/$$bn $(ROUNDS) \
+	    || echo "  docs of $$bn failed"; \
+	done
+
+# library vertical: how-do-I-build-X per library in the awesome-jolt list.
+libs: dirs
+	@list=$(CORPUS)/../awesome-jolt-libraries.txt; \
+	[ -f $$list ] || list=$(CORPUS)/awesome-jolt-libraries.txt; \
+	echo "libs: $$list"; \
+	$(JOLT) run $(SYNTH)/qa-libs.jl $$list $(OUT)/libs $(ROUNDS) \
+	  || echo '  libs failed'
+
+# tooling vertical: clj-kondo / clj-paren-repair how-to pairs, verified by run.
+tooling: dirs
+	@for t in clj-kondo clj-paren-repair; do \
+	  echo "tooling: $$t"; \
+	  $(JOLT) run $(SYNTH)/qa-tooling.jl $(HOME)/.local/bin/$$t $$t $(OUT)/tooling $(ROUNDS) \
+	    || echo "  tooling $$t failed"; \
 	done
 
 # recurse: shards land in $(OUT)/$(bn)/qa_*_pairs*.jsonl, so wildcard is wrong.
